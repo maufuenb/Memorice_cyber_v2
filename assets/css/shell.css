@@ -1,0 +1,298 @@
+.app-shell {
+    width: min(1780px, calc(100% - 32px));
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 20px 0 24px;
+    display: grid;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr) minmax(300px, 360px);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.hero-panel,
+.board-panel,
+.ranking-panel {
+    position: relative;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+    overflow: hidden;
+}
+
+.hero-panel {
+    padding: 24px;
+}
+
+.ranking-panel {
+    padding: 18px;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+    color: var(--cyan);
+}
+
+.title {
+    margin: 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(1.8rem, 4.2vw, 2.7rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-shadow: 0 0 18px rgba(79, 226, 255, 0.35);
+}
+
+.subtitle {
+    margin: 16px 0 0;
+    color: var(--text-soft);
+    font-size: 1.1rem;
+    line-height: 1.35;
+}
+
+.status-card {
+    margin-top: 22px;
+    display: grid;
+    gap: 12px;
+}
+
+.stat-block {
+    position: relative;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(4, 10, 24, 0.7);
+    border: 1px solid rgba(79, 226, 255, 0.16);
+}
+
+.stat-label {
+    display: block;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.14rem;
+    font-size: 0.84rem;
+}
+
+.stat-value {
+    display: block;
+    margin-top: 4px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 1.2rem;
+    color: var(--text-main);
+}
+
+.action-row {
+    margin-top: 18px;
+}
+
+.action-button {
+    border: 0;
+    border-radius: 14px;
+    padding: 12px 18px;
+    width: 100%;
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08rem;
+    color: #04101b;
+    background: linear-gradient(135deg, var(--cyan), #86f7ff);
+    box-shadow: 0 0 26px rgba(79, 226, 255, 0.38);
+    cursor: pointer;
+    transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.action-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 34px rgba(79, 226, 255, 0.5);
+}
+
+.message {
+    min-height: 52px;
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(5, 10, 22, 0.68);
+    color: var(--text-soft);
+    font-size: 0.96rem;
+    line-height: 1.25;
+}
+
+.message[data-tone="success"] {
+    color: var(--lime);
+    border-color: rgba(157, 255, 106, 0.2);
+}
+
+.message[data-tone="danger"] {
+    color: var(--danger);
+    border-color: rgba(255, 126, 159, 0.22);
+}
+
+.ranking-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ranking-eyebrow {
+    margin-bottom: 6px;
+}
+
+.ranking-title {
+    margin: 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.ranking-status {
+    margin: 14px 0 0;
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    line-height: 1.3;
+}
+
+.ranking-table-wrap {
+    margin-top: 14px;
+    overflow: hidden;
+}
+
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.9rem;
+}
+
+.ranking-col-player {
+    width: 52%;
+}
+
+.ranking-col-board {
+    width: 20%;
+}
+
+.ranking-col-time {
+    width: 28%;
+}
+
+.ranking-table th,
+.ranking-table td {
+    padding: 11px 8px;
+    vertical-align: middle;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+}
+
+.ranking-table th {
+    padding-top: 0;
+    padding-bottom: 10px;
+    color: var(--cyan);
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.04rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ranking-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ranking-table tbody tr.ranking-row-top td {
+    border-bottom-color: rgba(255, 255, 255, 0.04);
+}
+
+.ranking-table tbody tr.ranking-row-gold {
+    background: linear-gradient(90deg, rgba(255, 215, 90, 0.12), rgba(255, 215, 90, 0.03));
+}
+
+.ranking-table tbody tr.ranking-row-silver {
+    background: linear-gradient(90deg, rgba(201, 214, 230, 0.12), rgba(201, 214, 230, 0.03));
+}
+
+.ranking-table tbody tr.ranking-row-bronze {
+    background: linear-gradient(90deg, rgba(226, 153, 95, 0.12), rgba(226, 153, 95, 0.03));
+}
+
+.ranking-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ranking-medal {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.04rem;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ranking-medal-gold {
+    color: #ffe28a;
+    background: linear-gradient(135deg, rgba(255, 215, 90, 0.24), rgba(255, 176, 64, 0.12));
+    border-color: rgba(255, 215, 90, 0.26);
+    box-shadow: 0 0 18px rgba(255, 215, 90, 0.14);
+}
+
+.ranking-medal-silver {
+    color: #e9f2ff;
+    background: linear-gradient(135deg, rgba(201, 214, 230, 0.24), rgba(154, 170, 190, 0.12));
+    border-color: rgba(201, 214, 230, 0.22);
+    box-shadow: 0 0 18px rgba(201, 214, 230, 0.12);
+}
+
+.ranking-medal-bronze {
+    color: #ffc79e;
+    background: linear-gradient(135deg, rgba(226, 153, 95, 0.24), rgba(183, 103, 56, 0.12));
+    border-color: rgba(226, 153, 95, 0.24);
+    box-shadow: 0 0 18px rgba(226, 153, 95, 0.12);
+}
+
+.ranking-alias {
+    display: block;
+    min-width: 0;
+    color: var(--text-main);
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.84rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ranking-board {
+    color: var(--text-soft);
+    font-size: 0.84rem;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.ranking-time {
+    color: var(--lime);
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.84rem;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.ranking-empty {
+    color: var(--text-soft);
+    text-align: center;
+}

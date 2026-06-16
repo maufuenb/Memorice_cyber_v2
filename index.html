@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorice Cyberpunk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+    <div id="config-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="config-title">
+        <div class="config-modal">
+            <p class="eyebrow">Session Boot</p>
+            <h2 id="config-title" class="config-title">Configura tu partida</h2>
+            <p class="config-copy">
+                Elige el tamano de la matriz y define si quieres jugar libre o contra el tiempo.
+            </p>
+
+            <form id="config-form" class="config-form">
+                <fieldset class="config-group">
+                    <legend class="config-legend">Tamano del tablero</legend>
+
+                    <div class="option-grid option-grid-board">
+                        <label class="option-card">
+                            <input type="radio" name="board-size" value="4">
+                            <span class="option-title">4 x 4</span>
+                            <span class="option-copy">8 parejas · 60 s</span>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="board-size" value="6">
+                            <span class="option-title">6 x 6</span>
+                            <span class="option-copy">18 parejas · 100 s</span>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="board-size" value="8">
+                            <span class="option-title">8 x 8</span>
+                            <span class="option-copy">32 parejas · 120 s</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="config-group">
+                    <legend class="config-legend">Modo de juego</legend>
+
+                    <div class="option-grid option-grid-mode">
+                        <label class="option-card">
+                            <input type="radio" name="game-mode" value="timed">
+                            <span class="option-title">Contrarreloj</span>
+                            <span class="option-copy">Tiempo segun la grilla elegida</span>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="game-mode" value="free">
+                            <span class="option-title">Libre</span>
+                            <span class="option-copy">Sin limite de tiempo</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset id="alias-group" class="config-group is-hidden">
+                    <legend class="config-legend">Piloto</legend>
+
+                    <label class="input-label" for="player-alias">Alias</label>
+                    <input
+                        id="player-alias"
+                        name="player-alias"
+                        class="config-input"
+                        type="text"
+                        maxlength="18"
+                        placeholder="Ej: NeonFox"
+                        autocomplete="nickname"
+                    >
+                    <p class="input-copy">Solo se registra en el ranking local cuando juegas contrarreloj.</p>
+                </fieldset>
+
+                <div class="config-actions">
+                    <button class="action-button" type="submit">Iniciar partida</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <main class="app-shell">
+        <section class="hero-panel">
+            <p class="eyebrow">Arcade Memory Protocol</p>
+            <h1 class="title">Memorice Neon Grid</h1>
+            <p class="subtitle">
+                Encuentra las 32 parejas antes de que colapse el sistema.
+            </p>
+
+            <div class="status-card">
+                <div class="stat-block">
+                    <span class="stat-label">Aciertos</span>
+                    <strong id="aciertos" class="stat-value">0 / 32</strong>
+                </div>
+                <div class="stat-block">
+                    <span id="tiempo-label" class="stat-label">Tiempo</span>
+                    <strong id="tiempo-restante" class="stat-value">120 s</strong>
+                </div>
+                <div class="stat-block">
+                    <span class="stat-label">Movimientos</span>
+                    <strong id="movimientos" class="stat-value">0</strong>
+                </div>
+                <div class="stat-block">
+                    <span class="stat-label">Perfil</span>
+                    <strong id="perfil-partida" class="stat-value">8 x 8 · Contrarreloj</strong>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button id="reiniciar" class="action-button" type="button">Reiniciar partida</button>
+            </div>
+
+            <p id="mensaje" class="message" aria-live="polite">
+                Presiona una carta para iniciar la cuenta regresiva.
+            </p>
+        </section>
+
+        <section class="board-panel" aria-label="Tablero del memorice">
+            <div id="tablero" class="board" role="grid"></div>
+        </section>
+
+        <section class="ranking-panel" aria-labelledby="ranking-title">
+            <div class="ranking-header">
+                <div>
+                    <p class="eyebrow ranking-eyebrow">Local Ranking</p>
+                    <h2 id="ranking-title" class="ranking-title">Mejores marcas</h2>
+                </div>
+            </div>
+            <p id="ranking-status" class="ranking-status" aria-live="polite">
+                Aun no hay tiempos guardados. Juega en contrarreloj para iniciar la tabla.
+            </p>
+            <div class="ranking-table-wrap">
+                <table class="ranking-table">
+                    <colgroup>
+                        <col class="ranking-col-player">
+                        <col class="ranking-col-board">
+                        <col class="ranking-col-time">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col">Jugador</th>
+                            <th scope="col">Tabl.</th>
+                            <th scope="col">Tiempo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ranking-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="record-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="record-title">
+        <div class="config-modal celebration-modal">
+            <p class="eyebrow">Record Update</p>
+            <h2 id="record-title" class="config-title">Nueva mejor marca</h2>
+            <p id="record-copy" class="config-copy">
+                Felicidades, mejoraste tu tiempo.
+            </p>
+            <div class="config-actions">
+                <button id="record-close" class="action-button" type="button">Seguir jugando</button>
+            </div>
+        </div>
+    </div>
+    <script src="./assets/js/script.js"></script>
+</body>
+</html>

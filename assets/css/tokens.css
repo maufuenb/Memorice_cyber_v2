@@ -1,0 +1,13 @@
+:root {
+    --bg-primary: #070816;
+    --bg-secondary: #11152b;
+    --panel: rgba(10, 16, 36, 0.74);
+    --panel-border: rgba(79, 226, 255, 0.28);
+    --cyan: #4fe2ff;
+    --pink: #ff4fd8;
+    --lime: #9dff6a;
+    --text-main: #ecf7ff;
+    --text-soft: #8da7c7;
+    --danger: #ff7e9f;
+    --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
