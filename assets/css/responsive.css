@@ -117,6 +117,10 @@
         font-size: 0.8rem;
     }
 
+    .action-row-dual {
+        grid-template-columns: 1fr;
+    }
+
     .message {
         margin-top: 12px;
         padding: 10px 12px;

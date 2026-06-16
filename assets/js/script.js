@@ -6,6 +6,7 @@ const GAME_PRESETS = {
 
 const LOCAL_RANKING_KEY = "memorice-local-ranking";
 const PLAYER_ALIAS_KEY = "memorice-player-alias";
+const AUDIO_MUTED_KEY = "memorice-audio-muted";
 
 const winAudio = new Audio("./assets/audio/win.wav");
 const loseAudio = new Audio("./assets/audio/lose.wav");
@@ -25,12 +26,14 @@ const movesElement = document.getElementById("movimientos");
 const profileElement = document.getElementById("perfil-partida");
 const messageElement = document.getElementById("mensaje");
 const restartButton = document.getElementById("reiniciar");
+const audioToggleButton = document.getElementById("toggle-audio");
 const subtitleElement = document.querySelector(".subtitle");
 const rankingStatusElement = document.getElementById("ranking-status");
 const rankingBodyElement = document.getElementById("ranking-body");
 const recordModalElement = document.getElementById("record-modal");
 const recordCopyElement = document.getElementById("record-copy");
 const recordCloseButton = document.getElementById("record-close");
+const audioElements = [winAudio, loseAudio, clickAudio, rightAudio, wrongAudio];
 
 let deck = [];
 let firstCard = null;
@@ -46,6 +49,7 @@ let gameOver = false;
 let elapsedSeconds = 0;
 let localRanking = loadRanking();
 let currentAlias = loadAlias();
+let isAudioMuted = loadAudioPreference();
 let currentConfig = {
     boardSize: 8,
     mode: "timed",
@@ -76,6 +80,14 @@ function loadAlias() {
 
 function persistAlias(alias) {
     localStorage.setItem(PLAYER_ALIAS_KEY, alias);
+}
+
+function loadAudioPreference() {
+    return localStorage.getItem(AUDIO_MUTED_KEY) === "true";
+}
+
+function persistAudioPreference() {
+    localStorage.setItem(AUDIO_MUTED_KEY, String(isAudioMuted));
 }
 
 function shuffle(array) {
@@ -114,6 +126,42 @@ function formatElapsedTime(totalSeconds) {
 function formatDelta(seconds) {
     const safeSeconds = Math.max(0, Number(seconds) || 0);
     return `${safeSeconds} s`;
+}
+
+function applyAudioState() {
+    audioElements.forEach((audio) => {
+        audio.muted = isAudioMuted;
+    });
+
+    audioToggleButton.textContent = isAudioMuted ? "Audio apagado" : "Audio encendido";
+    audioToggleButton.setAttribute("aria-pressed", String(isAudioMuted));
+    audioToggleButton.setAttribute(
+        "aria-label",
+        isAudioMuted ? "Activar sonido del juego" : "Desactivar sonido del juego"
+    );
+}
+
+function playSound(audio) {
+    if (isAudioMuted) {
+        return;
+    }
+
+    audio.currentTime = 0;
+    const playPromise = audio.play();
+
+    if (playPromise instanceof Promise) {
+        playPromise.catch(() => {});
+    }
+}
+
+function toggleAudio() {
+    isAudioMuted = !isAudioMuted;
+    persistAudioPreference();
+    applyAudioState();
+    setMessage(
+        isAudioMuted ? "Sonido silenciado. Puedes seguir jugando en modo mute." : "Sonido activado nuevamente.",
+        "neutral"
+    );
 }
 
 function getSelectedConfig() {
@@ -237,6 +285,11 @@ function updateProfile() {
     profileElement.textContent = `${currentConfig.boardSize} x ${currentConfig.boardSize} · ${modeLabel}`;
     subtitleElement.textContent = `Encuentra las ${currentConfig.pairs} parejas y limpia la matriz neon.`;
     boardElement.style.setProperty("--board-columns", currentConfig.columns);
+    boardElement.dataset.density = currentConfig.boardSize >= 8
+        ? "high"
+        : currentConfig.boardSize >= 6
+            ? "medium"
+            : "low";
 }
 
 function setMessage(text, tone = "neutral") {
@@ -352,13 +405,13 @@ function endGame(didWin) {
             ? ` en ${currentConfig.initialTime - timer} segundos`
             : " sin limite de tiempo";
         setMessage(`Red estabilizada${suffix}.`, "success");
-        winAudio.play();
+        playSound(winAudio);
         saveTimedScore();
         return;
     }
 
     setMessage("Tiempo agotado. El sistema revelo toda la matriz.", "danger");
-    loseAudio.play();
+    playSound(loseAudio);
 
     allCards.forEach((card) => {
         if (!card.classList.contains("is-matched")) {
@@ -378,7 +431,7 @@ function handleMatch() {
     matches += 1;
     markCardAsMatched(firstCard);
     markCardAsMatched(secondCard);
-    rightAudio.play();
+    playSound(rightAudio);
 
     if (matches === currentConfig.pairs) {
         updateStats();
@@ -392,7 +445,7 @@ function handleMatch() {
 }
 
 function handleMismatch() {
-    wrongAudio.play();
+    playSound(wrongAudio);
     lockBoard = true;
     setMessage("Senales distintas. Recalibrando panel...", "danger");
 
@@ -408,9 +461,7 @@ function handleMismatch() {
     }, 850);
 }
 
-function onCardClick(event) {
-    const cardButton = event.currentTarget;
-
+function handleCardClick(cardButton) {
     if (lockBoard || gameOver || cardButton === firstCard) {
         return;
     }
@@ -420,7 +471,7 @@ function onCardClick(event) {
     }
 
     startTimer();
-    clickAudio.play();
+    playSound(clickAudio);
     revealCard(cardButton, Number(cardButton.dataset.value));
 
     if (!firstCard) {
@@ -441,6 +492,16 @@ function onCardClick(event) {
     handleMismatch();
 }
 
+function onBoardClick(event) {
+    const cardButton = event.target.closest(".card");
+
+    if (!cardButton || !boardElement.contains(cardButton)) {
+        return;
+    }
+
+    handleCardClick(cardButton);
+}
+
 function createCard(value, index) {
     const button = document.createElement("button");
     button.type = "button";
@@ -451,7 +512,7 @@ function createCard(value, index) {
     button.setAttribute("aria-label", `Carta oculta ${index + 1}`);
     button.innerHTML = `
         <span class="card-media" aria-hidden="true">
-            <img src="./assets/img/${value}.png" alt="">
+            <img src="./assets/img/${value}.webp" alt="">
         </span>
         <span class="card-frame" aria-hidden="true">
             <span class="card-back-glow"></span>
@@ -465,16 +526,18 @@ function createCard(value, index) {
             <span class="card-door-rail"></span>
         </span>
     `;
-    button.addEventListener("click", onCardClick);
 
     return button;
 }
 
 function renderBoard() {
-    boardElement.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
     deck.forEach((value, index) => {
-        boardElement.appendChild(createCard(value, index));
+        fragment.appendChild(createCard(value, index));
     });
+
+    boardElement.replaceChildren(fragment);
 }
 
 function resetGame() {
@@ -548,7 +611,9 @@ formElement.addEventListener("submit", (event) => {
 });
 
 restartButton.addEventListener("click", reopenConfigModal);
+audioToggleButton.addEventListener("click", toggleAudio);
 recordCloseButton.addEventListener("click", closeRecordModal);
+boardElement.addEventListener("click", onBoardClick);
 formElement.elements["game-mode"].forEach((input) => {
     input.addEventListener("change", updateAliasVisibility);
 });
@@ -556,6 +621,7 @@ formElement.elements["game-mode"].forEach((input) => {
 document.body.classList.add("modal-open");
 aliasInputElement.value = currentAlias;
 updateAliasVisibility();
+applyAudioState();
 updateProfile();
 updateStats();
 renderRanking();
