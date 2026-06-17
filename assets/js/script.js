@@ -159,7 +159,7 @@ function toggleAudio() {
     persistAudioPreference();
     applyAudioState();
     setMessage(
-        isAudioMuted ? "Sonido silenciado. Puedes seguir jugando en modo mute." : "Sonido activado nuevamente.",
+        isAudioMuted ? "Sonido silenciado. Puedes seguir jugando en modo silencioso." : "Sonido activado nuevamente.",
         "neutral"
     );
 }
@@ -227,10 +227,10 @@ function renderRanking() {
     const sortedEntries = sortRankingEntries(localRanking);
 
     if (!sortedEntries.length) {
-        rankingStatusElement.textContent = "Aun no hay tiempos guardados. Juega en contrarreloj para iniciar la tabla.";
+        rankingStatusElement.textContent = "Aún no hay tiempos guardados. Juega en contrarreloj para iniciar la tabla.";
         rankingBodyElement.innerHTML = `
             <tr>
-                <td class="ranking-empty" colspan="4">Sin registros locales todavia.</td>
+                <td class="ranking-empty" colspan="4">Sin registros locales todavía.</td>
             </tr>
         `;
         return;
@@ -283,7 +283,7 @@ function updateStats() {
 function updateProfile() {
     const modeLabel = currentConfig.mode === "timed" ? "Contrarreloj" : "Libre";
     profileElement.textContent = `${currentConfig.boardSize} x ${currentConfig.boardSize} · ${modeLabel}`;
-    subtitleElement.textContent = `Encuentra las ${currentConfig.pairs} parejas y limpia la matriz neon.`;
+    subtitleElement.textContent = `Encuentra las ${currentConfig.pairs} parejas y limpia la matriz neón.`;
     boardElement.style.setProperty("--board-columns", currentConfig.columns);
     boardElement.dataset.density = currentConfig.boardSize >= 8
         ? "high"
@@ -298,7 +298,7 @@ function setMessage(text, tone = "neutral") {
 }
 
 function openRecordModal(alias, improvementSeconds) {
-    recordCopyElement.textContent = `Felicidades ${alias}, haz mejorado tu marca por ${formatDelta(improvementSeconds)}.`;
+    recordCopyElement.textContent = `Felicidades, ${alias}. Has mejorado tu marca por ${formatDelta(improvementSeconds)}.`;
     recordModalElement.classList.remove("is-hidden");
     document.body.classList.add("modal-open");
 }
@@ -403,14 +403,14 @@ function endGame(didWin) {
     if (didWin) {
         const suffix = currentConfig.mode === "timed"
             ? ` en ${currentConfig.initialTime - timer} segundos`
-            : " sin limite de tiempo";
+            : " sin límite de tiempo";
         setMessage(`Red estabilizada${suffix}.`, "success");
         playSound(winAudio);
         saveTimedScore();
         return;
     }
 
-    setMessage("Tiempo agotado. El sistema revelo toda la matriz.", "danger");
+    setMessage("Tiempo agotado. El sistema reveló toda la matriz.", "danger");
     playSound(loseAudio);
 
     allCards.forEach((card) => {
@@ -439,7 +439,7 @@ function handleMatch() {
         return;
     }
 
-    setMessage("Pareja validada. Sigue rastreando el patron.", "success");
+    setMessage("Pareja validada. Sigue rastreando el patrón.", "success");
     updateStats();
     resetTurn();
 }
@@ -447,7 +447,7 @@ function handleMatch() {
 function handleMismatch() {
     playSound(wrongAudio);
     lockBoard = true;
-    setMessage("Senales distintas. Recalibrando panel...", "danger");
+    setMessage("Señales distintas. Recalibrando panel...", "danger");
 
     mismatchTimeoutId = window.setTimeout(() => {
         if (gameOver) {
@@ -569,7 +569,7 @@ function startConfiguredGame() {
     const selectedConfig = getSelectedConfig();
 
     if (!selectedConfig) {
-        setMessage("Selecciona un tamano de tablero y un modo antes de iniciar.", "danger");
+        setMessage("Selecciona un tamaño de tablero y un modo antes de iniciar.", "danger");
         return;
     }
 
@@ -602,7 +602,7 @@ function reopenConfigModal() {
         aliasInputElement.value = currentAlias;
     }
     updateAliasVisibility();
-    setMessage("Actualiza la configuracion y vuelve a desplegar la matriz.", "neutral");
+    setMessage("Actualiza la configuración y vuelve a desplegar la matriz.", "neutral");
 }
 
 formElement.addEventListener("submit", (event) => {
